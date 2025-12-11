@@ -1,6 +1,50 @@
-# Destination Repository for tictactoe-xs
+# tictactoe-xs
 
-This repository will contain translated/modified content from the source repository.
+A minimal Python implementation of tic-tac-toe.
 
-Source: https://github.com/JohnAmadeo/tictactoe-xs.git
-Created: Mon Dec  8 21:01:03 UTC 2025
+```python
+from tictactoe_xs import TicTacToe
+
+game = TicTacToe()
+
+# Make moves (0-8 for board positions)
+game.make_move_for_x(0)  # X plays at position 0
+game.make_move_for_o(4)  # O plays at position 4
+game.make_move_for_x(1)  # X plays at position 1
+
+# Raises ValueError if player tries to move out of turn
+try:
+    game.make_move_for_x(2)  # Error! It's O's turn
+except ValueError as e:
+    print(e)  # "It's not X's turn"
+
+# Get game state
+state = game.get_state()
+print(state.status)   # 'playing', 'win', or 'draw'
+print(state.winner)   # 'X', 'O', or None
+
+# Reset game
+game.reset()
+```
+
+## Board Position Layout
+
+```
+0 | 1 | 2
+---------
+3 | 4 | 5
+---------
+6 | 7 | 8
+```
+
+## Installation
+
+```bash
+pip install -e .
+```
+
+## Testing
+
+```bash
+pytest
+```
